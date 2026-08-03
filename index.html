@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ecuaciones 2×2 — Sistemas de Ecuaciones Lineales</title>
-<meta name="description" content="App educativa offline: teoría (guía MEN grado 9), resolutor paso a paso por 4 métodos, 60 ejercicios con contexto rural y test de 30 preguntas. Prof. Héctor Hoyos.">
+<meta name="description" content="App educativa offline: teoría (guía MEN grado 9), videos explicativos de los 4 métodos, resolutor paso a paso, 60 ejercicios con contexto rural y test de 30 preguntas. Prof. Héctor Hoyos.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%93%90%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -124,7 +124,7 @@ ul.clean li b,ul.clean li strong{color:var(--ink)}
 .btn.ghost{background:transparent}
 /* ---------- Home ---------- */
 .hero{display:grid;grid-template-columns:1fr;gap:16px}
-.home-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.home-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:14px}
 .hcard{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:16px;cursor:pointer;transition:all .18s;box-shadow:var(--shadow-sm)}
 .hcard:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow)}
 .hcard .em{font-size:1.5rem;margin-bottom:8px}
@@ -171,7 +171,10 @@ ul.clean li b,ul.clean li strong{color:var(--ink)}
   main{overflow:visible!important;position:static!important;height:auto!important}
   .pane{display:none;position:static!important;overflow:visible!important;padding:0;height:auto!important}
   .pane.on{display:block}
-  .step,.card,.qbank-item{break-inside:avoid;page-break-inside:avoid}
+  .step,.card,.qbank-item,.vcard{break-inside:avoid;page-break-inside:avoid}
+  .vplayer,.vsearch,.tfilters{display:none!important}
+  .vgrid{display:block!important;padding:12px 18px!important}
+  .vurl{display:block!important;padding:0 18px 14px;font-size:.82rem;word-break:break-all}
   .pdf-method-block{page-break-after:always;border-bottom:none!important}
   body{background:#fff}
   body.printing-exercise #app{display:none!important}
@@ -194,6 +197,7 @@ ul.clean li b,ul.clean li strong{color:var(--ink)}
   <nav id="nav">
     <button data-sec="inicio" class="active"><span class="ic">🏠</span>Inicio</button>
     <button data-sec="teoria"><span class="ic">📘</span>Teoría</button>
+    <button data-sec="videos"><span class="ic">🎬</span>Videos</button>
     <button data-sec="resolutor"><span class="ic">🧮</span>Resolutor</button>
     <button data-sec="ejercicios"><span class="ic">✏️</span>Ejercicios</button>
     <button data-sec="test"><span class="ic">🎯</span>Test</button>
@@ -217,6 +221,7 @@ ul.clean li b,ul.clean li strong{color:var(--ink)}
     </div>
     <div class="home-cards">
       <div class="hcard" onclick="go('teoria')"><div class="em">📘</div><b>Teoría</b><small>Definición, clasificación gráfica, los 4 métodos y la regla de Cramer.</small></div>
+      <div class="hcard" onclick="go('videos')"><div class="em">🎬</div><b>Videos</b><small>Un video explicativo por cada método, con buscador y resumen de los pasos.</small></div>
       <div class="hcard" onclick="go('resolutor')"><div class="em">🧮</div><b>Resolutor</b><small>Escribe un sistema y observa la solución paso a paso, con gráfica y comprobación.</small></div>
       <div class="hcard" onclick="go('ejercicios')"><div class="em">✏️</div><b>Ejercicios</b><small>60 ejercicios en 3 niveles con problemas del campo y solución explicada.</small></div>
       <div class="hcard" onclick="go('test')"><div class="em">🎯</div><b>Test</b><small>Repositorio de 30 preguntas con respuesta y explicación a la vista; ideal para repasar o imprimir.</small></div>
@@ -225,12 +230,13 @@ ul.clean li b,ul.clean li strong{color:var(--ink)}
       <h3><span class="k">✦</span>¿Qué puedes hacer aquí?</h3>
       <ul class="clean">
         <li><b>Resolver cualquier sistema</b> por igualación, sustitución, reducción o determinantes, con cada operación explicada y la <b>comprobación</b> de la solución.</li>
+        <li><b>Ver un video</b> de cada método y buscarlo por su nombre o por lo que quieres hacer («eliminar», «despejar», «matriz»).</li>
         <li><b>Ver la gráfica</b> de las dos rectas y su punto de intersección.</li>
         <li><b>Practicar por niveles</b> (Fácil, Medio, Difícil) y <b>autoevaluarte</b> con el test.</li>
         <li><b>Trabajar sin internet</b> y <b>compartir</b> la app para usarla en el computador o el celular.</li>
       </ul>
     </div>
-    <div class="callout">💡 <b>Ruta sugerida:</b> revisa la <b>Teoría</b>, mira ejemplos en el <b>Resolutor</b>, practica en <b>Ejercicios</b> desde el nivel Fácil y termina con el <b>Test</b>.</div>
+    <div class="callout">💡 <b>Ruta sugerida:</b> revisa la <b>Teoría</b>, mira el <b>Video</b> del método que te cueste, prueba ejemplos en el <b>Resolutor</b>, practica en <b>Ejercicios</b> desde el nivel Fácil y termina con el <b>Test</b>.</div>
     <div class="appfoot">Material educativo · <span id="cred"></span> · Matemáticas grado 9<br><span class="note-src">Teoría basada en «Matemáticas — Grado 9, Postprimaria Rural» (Ministerio de Educación Nacional).</span></div>
   </div>
 </section>
@@ -276,8 +282,9 @@ ul.clean li b,ul.clean li strong{color:var(--ink)}
       <div class="callout">🔑 <b>Regla práctica:</b> el sistema tiene <b>una única solución</b> cuando el determinante <b>a₁·b₂ − a₂·b₁ ≠ 0</b>. Si es 0, será inconsistente (paralelas) o dependiente (idénticas).</div>
     </div>
 
-    <div class="card">
+    <div class="card" id="teoria-metodos">
       <h3><span class="k">3</span>Los cuatro métodos de solución</h3>
+      <p class="lead">Los cuatro llevan a la <b>misma solución</b>: se elige el más cómodo según cómo esté escrito el sistema. Cada uno tiene su <b>video explicativo</b> 🎬.</p>
       <div class="grid2">
         <div class="metcard">
           <div class="mh"><span class="mn">1</span><h4>Igualación</h4></div>
@@ -290,6 +297,7 @@ ul.clean li b,ul.clean li strong{color:var(--ink)}
             <li>Los dos valores son la solución del sistema.</li>
           </ol>
           <p class="when">👍 Útil cuando es fácil despejar la misma letra en ambas.</p>
+          <div class="vlink no-print"><button class="btn sm" onclick="verVideo('igualacion')">🎬 Ver el video de Igualación</button></div>
         </div>
         <div class="metcard">
           <div class="mh"><span class="mn">2</span><h4>Sustitución</h4></div>
@@ -302,6 +310,7 @@ ul.clean li b,ul.clean li strong{color:var(--ink)}
             <li>Los dos valores son la solución.</li>
           </ol>
           <p class="when">👍 Indicado cuando una incógnita ya está (casi) despejada.</p>
+          <div class="vlink no-print"><button class="btn sm" onclick="verVideo('sustitucion')">🎬 Ver el video de Sustitución</button></div>
         </div>
         <div class="metcard">
           <div class="mh"><span class="mn">3</span><h4>Reducción (eliminación)</h4></div>
@@ -314,6 +323,7 @@ ul.clean li b,ul.clean li strong{color:var(--ink)}
             <li>Los dos valores son la solución.</li>
           </ol>
           <p class="when">👍 Muy práctico con coeficientes enteros.</p>
+          <div class="vlink no-print"><button class="btn sm" onclick="verVideo('reduccion')">🎬 Ver el video de Reducción</button></div>
         </div>
         <div class="metcard">
           <div class="mh"><span class="mn">4</span><h4>Determinantes (regla de Cramer)</h4></div>
@@ -324,6 +334,7 @@ ul.clean li b,ul.clean li strong{color:var(--ink)}
             <li>Entonces x = |A|ₓ / |A| &nbsp;y&nbsp; y = |A|ᵧ / |A| (con |A| ≠ 0).</li>
           </ol>
           <p class="when">👍 Ordenado y rápido; además |A| ≠ 0 confirma solución única.</p>
+          <div class="vlink no-print"><button class="btn sm" onclick="verVideo('determinantes')">🎬 Ver el video de Determinantes</button></div>
         </div>
       </div>
     </div>
@@ -357,6 +368,53 @@ ul.clean li b,ul.clean li strong{color:var(--ink)}
         <li><b>No comprobar:</b> reemplaza siempre la solución en las <b>dos</b> ecuaciones originales.</li>
         <li><b>Confundir las incógnitas:</b> en los problemas, define primero qué representa x y qué representa y.</li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VIDEOS ============ -->
+<section id="sec-videos" class="pane">
+  <div class="wrap">
+    <div class="pane-head">
+      <h2>Videos explicativos</h2>
+      <p>Un video por cada método de solución. Búscalo por el nombre del método o por lo que quieres hacer: «eliminar una incógnita», «despejar», «matriz»…</p>
+    </div>
+
+    <div class="card no-print">
+      <h3><span class="k">🔎</span>Encuentra tu video</h3>
+      <div class="vsearch">
+        <span class="vsico">🔎</span>
+        <input id="vq" type="search" autocomplete="off" placeholder="Escribe: reducción, eliminar, despejar, sustituir, Cramer, matriz…" oninput="renderVideos()">
+        <button class="btn sm ghost" onclick="limpiarVideos()">Limpiar</button>
+      </div>
+      <div class="tfilters" id="vfilters" style="margin-top:11px"></div>
+      <p class="dim" id="vcount" style="margin:10px 0 0"></p>
+    </div>
+
+    <div class="callout no-print">📶 <b>Los videos vienen de YouTube:</b> para verlos necesitas <b>internet</b>. El resto de la app (teoría, resolutor, ejercicios y test) funciona siempre, con o sin conexión.</div>
+
+    <div id="videosGrid"></div>
+
+    <div class="card">
+      <h3><span class="k">🧭</span>¿Cuál método me conviene?</h3>
+      <p class="lead">Los cuatro métodos llegan a la <b>misma solución</b>. Mira cómo está escrito tu sistema y elige:</p>
+      <div class="vg-row">
+        <div><b>Una incógnita ya está despejada</b><span class="eqf">y = 2x − 3 ; 3x + y = 12</span></div>
+        <button class="btn sm no-print" onclick="verVideo('sustitucion')">🎬 Sustitución</button>
+      </div>
+      <div class="vg-row">
+        <div><b>Es fácil despejar la misma letra en las dos</b><span class="eqf">x + 2y = 8 ; x − y = 2</span></div>
+        <button class="btn sm no-print" onclick="verVideo('igualacion')">🎬 Igualación</button>
+      </div>
+      <div class="vg-row">
+        <div><b>Los coeficientes son enteros y cómodos de multiplicar</b><span class="eqf">2x + 3y = 8 ; 3x − y = 1</span></div>
+        <button class="btn sm no-print" onclick="verVideo('reduccion')">🎬 Reducción</button>
+      </div>
+      <div class="vg-row">
+        <div><b>Quieres un procedimiento fijo, o saber de una vez si hay solución única</b><span>Si |A| ≠ 0 hay una sola solución.</span></div>
+        <button class="btn sm no-print" onclick="verVideo('determinantes')">🎬 Determinantes</button>
+      </div>
+      <div class="callout" style="margin-bottom:0">💡 Después de ver un video, abre el <b>Resolutor</b> con ese mismo método y compara tus pasos con los de la app.</div>
     </div>
   </div>
 </section>
@@ -609,8 +667,64 @@ canvas.graph{width:100%;max-width:560px;height:auto;background:var(--panel);bord
 .ok-badge{margin-left:auto;font-size:.74rem;font-weight:700;color:var(--ok);white-space:nowrap}
 .qbank-ex{font-size:.86rem;color:var(--ink2);border-top:1px dashed var(--line);padding-top:9px;margin-top:2px}
 .qbank-ex b{color:var(--ink)}
+/* ---------- Videos explicativos ---------- */
+.vsearch{display:flex;align-items:center;gap:9px;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:4px 8px 4px 13px}
+.vsearch:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.vsearch .vsico{font-size:1rem;opacity:.7;flex-shrink:0}
+.vsearch input{flex:1;min-width:0;border:none;background:transparent;font:inherit;font-size:.95rem;color:var(--ink);padding:9px 2px}
+.vsearch input:focus{outline:none}
+.vcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:16px;box-shadow:var(--shadow-sm);overflow:hidden;animation:fade .3s ease}
+.vcard.flash{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.vhead{display:flex;align-items:center;gap:10px;padding:13px 18px;background:var(--accent-soft);border-bottom:1px solid var(--line)}
+.vhead .vnum{width:27px;height:27px;border-radius:8px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0}
+[data-theme="dark"] .vhead .vnum{color:#0f151d}
+.vhead h3{margin:0;font-size:1.05rem;font-weight:700;color:var(--accent-ink);flex:1;min-width:0}
+.vhead .vtag{font-size:.7rem;font-weight:700;color:var(--accent-ink);background:var(--panel);border:1px solid var(--eq-bd);border-radius:999px;padding:3px 11px;white-space:nowrap}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:18px;padding:16px 18px}
+.vplayer{position:relative;width:100%;height:0;padding-bottom:56.25%;border-radius:12px;overflow:hidden;background:linear-gradient(140deg,var(--eq-bg),var(--panel2));border:1px solid var(--eq-bd)}
+.vplayer iframe,.vplayer .vthumb{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.vthumb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer;background:transparent;font:inherit;padding:0}
+.vthumb img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover}
+.vthumb::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(15,21,29,.34);transition:background .18s}
+.vthumb .vplay,.vthumb .vhint,.vthumb .voff{position:relative;z-index:2}
+.vthumb .vplay{width:62px;height:62px;border-radius:50%;background:#e33;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.45rem;padding-left:5px;box-shadow:0 4px 16px rgba(0,0,0,.35);transition:transform .18s}
+.vthumb:hover::after{background:rgba(15,21,29,.17)}
+.vthumb:hover .vplay{transform:scale(1.09)}
+.vthumb .vhint,.vthumb .voff{font-size:.76rem;font-weight:700;color:#fff;background:rgba(15,21,29,.6);border-radius:999px;padding:4px 13px;max-width:92%;text-align:center;line-height:1.35}
+.vthumb .voff{display:none;background:rgba(160,60,60,.85)}
+.vplayer.sinred .vthumb .vhint{display:none}
+.vplayer.sinred .vthumb .voff{display:block}
+.videa{background:var(--eq-bg);border:1px solid var(--eq-bd);border-radius:10px;padding:11px 14px;font-size:.9rem;color:var(--ink2);margin:0 0 12px;line-height:1.55}
+.videa b{color:var(--eq-accent)}
+.vinfo h4{margin:0 0 5px;font-size:.9rem;font-weight:700}
+.vinfo ul,.vinfo ol{margin:2px 0 12px;padding-left:20px}
+.vinfo li{font-size:.86rem;color:var(--ink2);margin:3px 0;line-height:1.5}
+.vinfo .vwhen{margin:0;font-size:.82rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:9px}
+.vfoot{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 16px}
+.vfoot a.btn{text-decoration:none}
+.vurl{display:none}
+.vlink{margin-top:9px}
+.vnores{text-align:center;padding:26px 16px;color:var(--ink2)}
+.vnores .em{font-size:2rem;display:block;margin-bottom:6px}
+.vg-row{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;padding:11px 0;border-bottom:1px solid var(--line2)}
+.vg-row:last-of-type{border-bottom:none}
+.vg-row>div{flex:1;min-width:200px}
+.vg-row b{display:block;font-size:.92rem}
+.vg-row span{font-size:.86rem;color:var(--ink2)}
 /* ---------- Ajustes móviles (este bloque va después de las reglas base para poder sobrescribirlas) ---------- */
+@media(max-width:820px){
+  .vgrid{grid-template-columns:1fr;gap:14px}
+}
 @media(max-width:480px){
+  .vhead{padding:11px 13px;gap:8px}
+  .vhead h3{font-size:.94rem}
+  .vhead .vtag{display:none}
+  .vgrid{padding:13px}
+  .vfoot{padding:0 13px 13px}
+  .vfoot .btn{flex:1 1 auto;justify-content:center}
+  .vthumb .vplay{width:52px;height:52px;font-size:1.2rem}
+  .vthumb .vhint,.vthumb .voff{font-size:.71rem}
+  .vg-row .btn{width:100%;justify-content:center}
   /* Resolutor: la etiqueta ocupa su propia línea y los campos caben mejor */
   .coefrow{gap:6px}
   .coefrow .clab{width:100%;margin-bottom:1px}
@@ -930,7 +1044,7 @@ function resolver(met){
   if(!s){out.innerHTML='<div class="step warn"><div class="sb"><h4><span class="sn">⚠️ Aviso</span>Faltan datos</h4><p style="margin:4px 0">Completa los seis coeficientes del sistema.</p></div></div>';return;}
   if((s.a1===0&&s.b1===0)||(s.a2===0&&s.b2===0)){out.innerHTML='<div class="step warn"><div class="sb"><h4><span class="sn">⚠️ Aviso</span>Sistema no válido</h4><p style="margin:4px 0">Una ecuación tiene sus dos coeficientes en 0: no es una ecuación con incógnitas.</p></div></div>';return;}
   var r=construirSolucion(s,met);
-  out.innerHTML=r.html;
+  out.innerHTML=r.html+videoTip(met);
   var gw=document.getElementById('r-graphwrap');gw.style.display='block';
   drawSys(document.getElementById('r-graph'),s,r.cl);
   out.scrollIntoView({behavior:'smooth',block:'start'});
@@ -1234,6 +1348,7 @@ function showSection(id){
   var sec=document.getElementById('sec-'+id); if(sec)sec.classList.add('on');
   document.querySelectorAll('#nav button').forEach(function(b){b.classList.toggle('active',b.dataset.sec===id);});
   var main=document.querySelector('main'); if(main)main.scrollTop=0;
+  if(id==='videos'&&!_vinit){_vinit=true;renderVideoFilters();renderVideos();}
 }
 function go(id){showSection(id);}
 
@@ -1251,6 +1366,152 @@ function applyTheme(t){
 function toggleTheme(){
   var cur=document.body.getAttribute('data-theme')||'light';
   applyTheme(cur==='dark'?'light':'dark');
+}
+
+/* ================================================================
+   Videos explicativos (YouTube) — catálogo, buscador y enlaces
+   ================================================================ */
+var VIDEOS=[
+{k:'igualacion',n:1,em:'⚖️',corto:'Igualación',yt:'209uimxpb60',
+ t:'Método de Igualación',
+ idea:'Despeja la <b>misma</b> incógnita en las <b>dos</b> ecuaciones; como las dos expresiones valen lo mismo, se <b>igualan</b> entre sí.',
+ ap:['Cómo despejar la misma letra (x o y) en cada ecuación.','Por qué las dos expresiones obtenidas se pueden igualar.','Cómo queda una sola ecuación con una sola incógnita.','Cómo hallar la segunda incógnita y comprobar el resultado.'],
+ pasos:['Despeja la misma incógnita en las dos ecuaciones.','Iguala las dos expresiones: queda una ecuación con una incógnita.','Resuelve esa ecuación.','Sustituye el valor hallado en uno de los despejes.','Escribe la solución (x, y) y compruébala.'],
+ when:'Conviene cuando en las dos ecuaciones es fácil despejar la misma letra.',
+ key:'igualacion igualar igualdad despejar misma incognita comparar expresiones equivalentes primer metodo'},
+{k:'sustitucion',n:2,em:'🔁',corto:'Sustitución',yt:'L0QuX9RpEoM',
+ t:'Método de Sustitución',
+ idea:'Despeja una incógnita en <b>una</b> ecuación y esa expresión la <b>reemplaza</b> en la <b>otra</b> ecuación.',
+ ap:['Cómo elegir la ecuación y la incógnita más fáciles de despejar.','Cómo reemplazar la expresión completa en la otra ecuación (¡con paréntesis!).','Cómo resolver la ecuación que queda con una sola incógnita.','Cómo devolver el valor al despeje para hallar la otra incógnita.'],
+ pasos:['Despeja una incógnita en una de las ecuaciones.','Sustituye esa expresión en la otra ecuación.','Resuelve la ecuación de una sola incógnita.','Reemplaza el valor en la ecuación donde despejaste.','Escribe la solución (x, y) y compruébala.'],
+ when:'Indicado cuando una incógnita ya está despejada o tiene coeficiente 1.',
+ key:'sustitucion sustituir reemplazar cambiar despejar parentesis segundo metodo'},
+{k:'reduccion',n:3,em:'➖',corto:'Reducción',yt:'TR27etegq7g',
+ t:'Método de Reducción (eliminación)',
+ idea:'Multiplica las ecuaciones para que una incógnita quede con <b>coeficientes opuestos</b> y luego <b>súmalas</b>: esa incógnita desaparece.',
+ ap:['Por qué números hay que multiplicar cada ecuación (amplificar).','Cómo lograr coeficientes opuestos (por ejemplo 6 y −6).','Cómo se elimina una incógnita al sumar las dos ecuaciones.','Cómo hallar la incógnita que falta y comprobar la solución.'],
+ pasos:['Multiplica las ecuaciones por números convenientes.','Súmalas: desaparece una incógnita.','Resuelve la ecuación resultante.','Sustituye el valor en una de las ecuaciones iniciales.','Escribe la solución (x, y) y compruébala.'],
+ when:'Muy práctico con coeficientes enteros; es el método más usado en clase.',
+ key:'reduccion eliminacion eliminar suprimir cancelar sumar restar opuestos amplificar multiplicar coeficientes tercer metodo'},
+{k:'determinantes',n:4,em:'🔢',corto:'Determinantes',yt:'feBxABepi-o',
+ t:'Determinantes — Regla de Cramer',
+ idea:'Escribe los coeficientes como una <b>matriz</b> y calcula tres determinantes: |A|, |A|ₓ y |A|ᵧ. Luego <b>x = |A|ₓ / |A|</b> y <b>y = |A|ᵧ / |A|</b>.',
+ ap:['Qué es el determinante de una matriz 2×2 y cómo se multiplica en diagonal.','Cómo se arman |A|ₓ y |A|ᵧ cambiando una columna por los términos independientes.','Cómo aplicar la fórmula de Cramer para hallar x e y.','Por qué |A| ≠ 0 garantiza que hay una única solución.'],
+ pasos:['Ordena el sistema y arma la matriz de coeficientes.','Calcula |A| = a₁·b₂ − a₂·b₁.','Calcula |A|ₓ = c₁·b₂ − c₂·b₁ y |A|ᵧ = a₁·c₂ − a₂·c₁.','Divide: x = |A|ₓ / |A| y y = |A|ᵧ / |A|.','Escribe la solución (x, y) y compruébala.'],
+ when:'Ordenado y rápido; además el valor de |A| dice de una vez si hay solución única.',
+ key:'determinantes determinante cramer regla matriz matrices diagonal columna cuarto metodo'}
+];
+var vFiltro='todos',_vinit=false;
+function _vnorm(s){s=(''+(s||'')).toLowerCase();try{s=s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');}catch(e){}return s;}
+function VID(k){for(var i=0;i<VIDEOS.length;i++){if(VIDEOS[i].k===k)return VIDEOS[i];}return null;}
+function _vtexto(v){
+  return _vnorm([v.t,v.corto,METODOS[v.k],v.idea,v.ap.join(' '),v.pasos.join(' '),v.when,v.key].join(' ').replace(/<[^>]+>/g,' '));
+}
+function renderVideoFilters(){
+  var el=document.getElementById('vfilters'); if(!el)return;
+  var h='<button class="tf-chip'+(vFiltro==='todos'?' on':'')+'" onclick="setVideoFiltro(\'todos\')">Todos ('+VIDEOS.length+')</button>';
+  VIDEOS.forEach(function(v){
+    h+='<button class="tf-chip'+(vFiltro===v.k?' on':'')+'" onclick="setVideoFiltro(\''+v.k+'\')">'+v.em+' '+v.corto+'</button>';
+  });
+  el.innerHTML=h;
+}
+function setVideoFiltro(k){
+  vFiltro=k;
+  var q=document.getElementById('vq'); if(q)q.value=''; // el chip manda: nunca deja la lista vacía
+  renderVideoFilters(); renderVideos();
+}
+function limpiarVideos(){
+  var q=document.getElementById('vq'); if(q)q.value='';
+  vFiltro='todos'; renderVideoFilters(); renderVideos();
+}
+function renderVideos(){
+  if(!_guard())return;
+  var box=document.getElementById('videosGrid'); if(!box)return;
+  var qel=document.getElementById('vq'),qs=[];
+  if(qel){qs=_vnorm(qel.value).split(/\s+/).filter(function(t){return t.length>1;});}
+  var list=VIDEOS.filter(function(v){
+    if(vFiltro!=='todos'&&v.k!==vFiltro)return false;
+    if(!qs.length)return true;
+    var txt=_vtexto(v);
+    return qs.every(function(t){return txt.indexOf(t)>-1;});
+  }).sort(function(a,b){return a.n-b.n;});
+  var html='';
+  list.forEach(function(v){
+    html+='<article class="vcard" id="v-'+v.k+'">'+
+      '<div class="vhead"><span class="vnum">'+v.n+'</span><h3>'+v.em+' '+v.t+'</h3><span class="vtag">Método '+v.n+' de 4</span></div>'+
+      '<div class="vgrid">'+
+        '<div class="vplayer" id="vp-'+v.k+'">'+
+          '<button class="vthumb" onclick="playVideo(\''+v.k+'\')" title="Reproducir el video de '+v.corto+'">'+
+            '<img src="https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg" alt="" loading="lazy" onerror="vthumbErr(this)">'+
+            '<span class="vplay">▶</span>'+
+            '<span class="vhint">Toca para reproducir · YouTube</span>'+
+            '<span class="voff">⚠️ Sin conexión a internet: el video no cargará</span>'+
+          '</button>'+
+        '</div>'+
+        '<div class="vinfo">'+
+          '<div class="videa"><b>En una frase:</b> '+v.idea+'</div>'+
+          '<h4>🎯 Qué vas a aprender</h4><ul>'+v.ap.map(function(a){return '<li>'+a+'</li>';}).join('')+'</ul>'+
+          '<h4>🪜 Los pasos, para seguir el video</h4><ol>'+v.pasos.map(function(p){return '<li>'+p+'</li>';}).join('')+'</ol>'+
+          '<p class="vwhen">👍 '+v.when+'</p>'+
+        '</div>'+
+      '</div>'+
+      '<div class="vfoot no-print">'+
+        '<button class="btn primary sm" onclick="probarMetodo(\''+v.k+'\')">🧮 Practicar en el Resolutor</button>'+
+        '<button class="btn sm" onclick="irTeoria()">📘 Ver la teoría</button>'+
+        '<a class="btn ghost sm" href="https://www.youtube.com/watch?v='+v.yt+'" target="_blank" rel="noopener noreferrer">↗ Abrir en YouTube</a>'+
+      '</div>'+
+      '<div class="vurl">🔗 '+v.t+' — https://www.youtube.com/watch?v='+v.yt+'</div>'+
+    '</article>';
+  });
+  if(!html){
+    html='<div class="card vnores"><span class="em">🔍</span><b>Ningún video coincide con esa búsqueda.</b>'+
+      '<p style="margin:6px 0 10px">Prueba con: <b>reducción</b>, <b>eliminar</b>, <b>sustituir</b>, <b>despejar</b>, <b>igualar</b>, <b>Cramer</b> o <b>matriz</b>.</p>'+
+      '<button class="btn sm no-print" onclick="limpiarVideos()">Ver los 4 videos</button></div>';
+  }
+  box.innerHTML=html;
+  var c=document.getElementById('vcount');
+  if(c)c.innerHTML=(list.length===VIDEOS.length)?('Mostrando los <b>'+VIDEOS.length+'</b> videos del curso.'):('Mostrando <b>'+list.length+'</b> de '+VIDEOS.length+' videos.');
+}
+function playVideo(k){
+  var v=VID(k),box=document.getElementById('vp-'+k);
+  if(!v||!box)return;
+  box.classList.remove('sinred');
+  box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.yt+'?autoplay=1&rel=0&modestbranding=1&hl=es" title="'+v.t+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+}
+function vthumbErr(img){
+  img.style.display='none';
+  var box=img.parentNode?img.parentNode.parentNode:null;
+  if(box&&box.classList)box.classList.add('sinred');
+}
+function verVideo(k){
+  try{closeEx();closeShare();}catch(e){}
+  vFiltro='todos';
+  var q=document.getElementById('vq'); if(q)q.value='';
+  showSection('videos');
+  renderVideoFilters(); renderVideos(); _vinit=true;
+  setTimeout(function(){
+    var el=document.getElementById('v-'+k); if(!el)return;
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+    el.classList.add('flash');
+    setTimeout(function(){el.classList.remove('flash');},2200);
+  },80);
+}
+function videoTip(met){
+  var v=VID(met); if(!v)return '';
+  return '<div class="callout no-print" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">'+
+    '<span style="flex:1;min-width:200px">🎬 <b>¿Te quedaron dudas con este método?</b> Mira el video de '+v.corto+' explicado paso a paso.</span>'+
+    '<button class="btn sm" onclick="verVideo(\''+met+'\')">Ver el video de '+v.corto+'</button></div>';
+}
+function probarMetodo(k){
+  showSection('resolutor');
+  setTimeout(function(){try{resolver(k);}catch(e){}},80);
+}
+function irTeoria(){
+  showSection('teoria');
+  setTimeout(function(){
+    var el=document.getElementById('teoria-metodos');
+    if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  },80);
 }
 
 /* ================================================================
@@ -1355,6 +1616,7 @@ function verSolucion(met){
   var s={a1:e.a1,b1:e.b1,c1:e.c1,a2:e.a2,b2:e.b2,c2:e.c2};
   var chips='<div class="methods no-print" style="margin:0 0 12px"><span class="mlbl">Método:</span>';
   Object.keys(METODOS).forEach(function(k){chips+='<button class="btn sm '+(k===met?'primary':'ghost')+'" onclick="verSolucion(\''+k+'\')">'+METODOS[k].replace(' (Cramer)','')+'</button>';});
+  chips+='<button class="btn sm" onclick="verVideo(\''+met+'\')" title="Ver el video de este método">🎬 Video</button>';
   chips+='</div>';
   var plant='';
   if(e.st){
@@ -1386,7 +1648,11 @@ function generarPDFEjercicio(){
 function openShare(){document.getElementById('shareModal').classList.add('on');shareMsg('',null);}
 function closeShare(){document.getElementById('shareModal').classList.remove('on');}
 function shareMsg(txt,ok){var m=document.getElementById('shareMsg');if(!txt){m.className='test-fb';return;}m.className='test-fb show '+(ok?'good':'bad');m.innerHTML=txt;}
-function appHTML(){return '<!DOCTYPE html>\n'+document.documentElement.outerHTML;}
+function appHTML(){
+  var d=document.documentElement.cloneNode(true); // copia limpia: sin videos ya cargados
+  try{d.querySelectorAll('.vplayer iframe').forEach(function(f){f.parentNode.removeChild(f);});}catch(e){}
+  return '<!DOCTYPE html>\n'+d.outerHTML;
+}
 function appBlob(){return new Blob([appHTML()],{type:'text/html;charset=utf-8'});}
 function shareDownload(){
   var a=document.createElement('a');a.href=URL.createObjectURL(appBlob());a.download='Ecuaciones2x2_App.html';
