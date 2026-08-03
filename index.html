@@ -391,7 +391,7 @@ ul.clean li b,ul.clean li strong{color:var(--ink)}
       <p class="dim" id="vcount" style="margin:10px 0 0"></p>
     </div>
 
-    <div class="callout no-print">📶 <b>Los videos vienen de YouTube:</b> para verlos necesitas <b>internet</b>. El resto de la app (teoría, resolutor, ejercicios y test) funciona siempre, con o sin conexión.</div>
+    <div class="callout no-print">📶 <b>Los videos vienen de YouTube:</b> para verlos necesitas <b>internet</b>. El resto de la app (teoría, resolutor, ejercicios y test) funciona siempre, con o sin conexión. Ningún video se descarga hasta que tocas ▶, así que la app abre rápido aunque la conexión esté lenta.<br><span class="note-src">En la sala de informática: si muchos equipos reproducen a la vez la conexión se puede saturar; conviene proyectar el video una sola vez para todo el grupo.</span></div>
 
     <div id="videosGrid"></div>
 
@@ -1442,10 +1442,10 @@ function renderVideos(){
       '<div class="vgrid">'+
         '<div class="vplayer" id="vp-'+v.k+'">'+
           '<button class="vthumb" onclick="playVideo(\''+v.k+'\')" title="Reproducir el video de '+v.corto+'">'+
-            '<img src="https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg" alt="" loading="lazy" onerror="vthumbErr(this)">'+
+            '<img src="https://i.ytimg.com/vi/'+v.yt+'/hqdefault.jpg" alt="" loading="lazy" onload="vthumbOk(this)" onerror="vthumbErr(this)">'+
             '<span class="vplay">▶</span>'+
             '<span class="vhint">Toca para reproducir · YouTube</span>'+
-            '<span class="voff">⚠️ Sin conexión a internet: el video no cargará</span>'+
+            '<span class="voff">⚠️ Sin internet: el video no se podrá ver ahora</span>'+
           '</button>'+
         '</div>'+
         '<div class="vinfo">'+
@@ -1469,6 +1469,7 @@ function renderVideos(){
       '<button class="btn sm no-print" onclick="limpiarVideos()">Ver los 4 videos</button></div>';
   }
   box.innerHTML=html;
+  setTimeout(vthumbCheck,6000); // si la miniatura no llega, se avisa que no hay internet
   var c=document.getElementById('vcount');
   if(c)c.innerHTML=(list.length===VIDEOS.length)?('Mostrando los <b>'+VIDEOS.length+'</b> videos del curso.'):('Mostrando <b>'+list.length+'</b> de '+VIDEOS.length+' videos.');
 }
@@ -1478,10 +1479,13 @@ function playVideo(k){
   box.classList.remove('sinred');
   box.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.yt+'?autoplay=1&rel=0&modestbranding=1&hl=es" title="'+v.t+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
 }
-function vthumbErr(img){
-  img.style.display='none';
-  var box=img.parentNode?img.parentNode.parentNode:null;
-  if(box&&box.classList)box.classList.add('sinred');
+function _vplayerDe(img){var n=img;while(n&&n.classList&&!n.classList.contains('vplayer')){n=n.parentNode;}return (n&&n.classList)?n:null;}
+function vthumbOk(img){img.style.display='';var b=_vplayerDe(img); if(b)b.classList.remove('sinred');}
+function vthumbErr(img){img.style.display='none';var b=_vplayerDe(img); if(b)b.classList.add('sinred');}
+function vthumbCheck(){ // la miniatura viene de internet: si no llegó, la petición quedó colgada
+  [].forEach.call(document.querySelectorAll('#videosGrid .vthumb img'),function(img){
+    if(!(img.complete&&img.naturalWidth>0))vthumbErr(img);
+  });
 }
 function verVideo(k){
   try{closeEx();closeShare();}catch(e){}
